@@ -9,8 +9,11 @@ window.DMF = {
   legitfitFallback: '',
   instagram: '',          // e.g. https://www.instagram.com/donmaguirefitness/
   reviews: 'https://www.google.com/search?q=Don+Maguire+Fitness+Ballybofey+reviews',
-  directions: 'https://www.google.com/maps/dir/?api=1&destination=Don+Maguire+Fitness%2C+Cannon+Business+Park%2C+Ballybofey'
+  directions: 'https://www.google.com/maps/dir/?api=1&destination=Don+Maguire+Fitness%2C+Cannon+Business+Park%2C+Ballybofey',
   // Once you have Don's Google place ID, add &destination_place_id=PLACE_ID to the directions link above.
+  // Google Analytics 4 measurement ID (e.g. 'G-ABC123XYZ'). Leave blank for no analytics.
+  // When set, a small cookie banner appears and Analytics only loads if the visitor taps Accept.
+  ga4: ''
 };
 
 /* Lightweight vanilla takes on React Bits components used across the redesign concepts:
@@ -533,4 +536,17 @@ if(mb)mb.addEventListener('click',function(){setTimeout(onScroll,0);});
     else if (e.key==='Tab') { var b=[].slice.call(lb.querySelectorAll('button')).filter(function(x){return x.offsetParent;}), a=document.activeElement, k=b.indexOf(a); e.preventDefault(); b[(k+(e.shiftKey?-1:1)+b.length)%b.length].focus(); }
   });
   addEventListener('resize', function(){ if (lb.classList.contains('open')) track.scrollLeft = cur*track.clientWidth; });
+})();
+
+/* Google Analytics 4, consent first (only runs when DMF.ga4 is set) */
+(function(){
+  var id = window.DMF && DMF.ga4; if (!id) return;
+  var K = 'dmfConsent', v = null; try { v = localStorage.getItem(K); } catch(e){}
+  function load(){ var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', id, { anonymize_ip: true }); }
+  if (v === 'yes') { load(); return; } if (v === 'no') return;
+  var b = document.createElement('div'); b.className = 'ckb'; b.setAttribute('role','region'); b.setAttribute('aria-label','Cookie choice');
+  b.innerHTML = '<p>We use Google Analytics to see how people use this site. OK with that? <a href="terms.html">More info</a></p><div><button type="button" data-c="no">No thanks</button><button type="button" data-c="yes">Accept</button></div>';
+  b.addEventListener('click', function(e){ var c = e.target.getAttribute && e.target.getAttribute('data-c'); if (!c) return; try { localStorage.setItem(K, c); } catch(er){} if (c === 'yes') load(); b.remove(); });
+  setTimeout(function(){ document.body.appendChild(b); }, 2400);
 })();

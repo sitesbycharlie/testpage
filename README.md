@@ -18,3 +18,12 @@ Plain HTML, CSS and JavaScript. No build step: upload the whole folder to any ho
 6. **Photos**: swap in final photos (see shot list). Keep the same file names, or update them in `index.html`.
 7. **REMOVE the noindex line** in the `<head>` of `index.html` and `terms.html`: `<meta name="robots" content="noindex, nofollow">`.
 8. Once live on donmaguire.fitness, check every Join button, the call buttons, directions and the map on a phone.
+
+
+## SEO and Google, before launch
+1. In site_build.py set SITE_URL to the live address (adds canonical, og:url, absolute share image, sitemap.xml and the robots.txt sitemap line), then rebuild.
+2. Remove the noindex line from index.html and terms.html.
+3. Google Search Console (search.google.com/search-console): add the domain, verify by DNS, submit /sitemap.xml.
+4. Google Business Profile: set the website link to the new domain.
+5. Optional analytics: create a GA4 property, paste the G- ID into ga4 in js/site.js. A consent banner then appears and Analytics only loads on Accept.
+6. Check the structured data at search.google.com/test/rich-results.
