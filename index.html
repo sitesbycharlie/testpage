@@ -188,6 +188,7 @@ h1 span:nth-of-type(4){animation-delay:.21s;color:var(--red)}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 32px;padding:32px 80px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 footer nav{display:flex;gap:24px}
 footer a:hover{color:var(--fg)}
+footer a.sbc{text-decoration:underline;text-underline-offset:3px}
 footer nav a{display:inline-flex;align-items:center;gap:6px}
 
 /* Reveal */
@@ -307,7 +308,10 @@ footer nav a{display:inline-flex;align-items:center;gap:6px}
   .book h2{font-size:clamp(40px,13vw,54px);line-height:.96}
   .btn-dark{min-height:64px;font-size:21px;--cut:12px}
   .addr{font-size:20px}
-  footer{flex-direction:column;padding:28px 20px;font-size:11px}
+  footer{flex-direction:column;align-items:center;text-align:center;padding:28px 20px;font-size:11px}
+  footer nav{justify-content:center}
+  footer .by{display:block;margin-top:10px}
+  footer .by .sep{display:none}
 
   .menu{margin:auto 0 0;width:100%;max-height:92svh;border:0;border-top:1px solid var(--line2);overflow:auto}
   .menu[open]{animation:up .42s var(--ease)}
@@ -480,7 +484,7 @@ footer nav a{display:inline-flex;align-items:center;gap:6px}
   <div class="book">
     <h2 class="reveal">Book<br>your<br>chair.</h2>
     <div class="reveal d1">
-      <a href="#book" class="btn-dark cut tap js-book">Book online<span>24/7 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      <a href="#book" class="btn-dark cut tap js-book">Book online<span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
       <p>Pick your cut, your barber and a time in under a minute.</p>
     </div>
   </div>
@@ -534,7 +538,7 @@ footer nav a{display:inline-flex;align-items:center;gap:6px}
   <nav>
     <a href="https://www.facebook.com/reformbarbershopdonegaltown/" target="_blank" rel="noopener">Facebook <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
   </nav>
-  <span>© <span id="yr">2026</span> Reform Barbershop · <button type="button" class="ck-link" id="ck-open">Cookies</button> · Site by <a href="https://sitesbycharlie.ie" target="_blank" rel="noopener">SitesByCharlie</a></span>
+  <span>© <span id="yr">2026</span> Reform Barbershop · <button type="button" class="ck-link" id="ck-open">Cookies</button><span class="by"><span class="sep"> · </span>Site by <a class="sbc" href="https://sitesbycharlie.ie" target="_blank" rel="noopener">SitesByCharlie</a></span></span>
 </footer>
 
 <nav class="dock" id="dock" aria-label="Quick actions">
