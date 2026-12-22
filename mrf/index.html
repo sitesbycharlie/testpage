@@ -219,7 +219,7 @@ body.in-form .dock{transform:translate(-50%,150%)}
 @media(min-width:900px){.bento{grid-template-columns:repeat(6,1fr)}.t-story{grid-column:span 4}.t-30{grid-column:span 2}.t-on{grid-column:span 2}.t-q{grid-column:span 6}.tile-s .m{display:none}.tile-s .d{display:block}}
 
 /* ---------- results ---------- */
-.rings{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding:6px var(--rp) 14px;scroll-snap-type:x proximity}
+.rings{scroll-padding-left:var(--rp);display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding:6px var(--rp) 14px;scroll-snap-type:x proximity}
 .rings::-webkit-scrollbar{display:none}
 .ringb{flex:none;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:.6rem;cursor:pointer;scroll-snap-align:start}
 .ringb .rg{position:relative;width:clamp(100px,29vw,144px);height:clamp(100px,29vw,144px);flex:none;border-radius:50%;padding:3.5px;background:conic-gradient(from var(--a),var(--acd),var(--ac),rgba(255,255,255,.08) 40%,var(--ac) 70%,var(--acd));animation:spin 3.2s linear infinite;box-shadow:0 0 22px -4px rgba(var(--rgb),.7)}
@@ -227,9 +227,13 @@ body.in-form .dock{transform:translate(-50%,150%)}
 .ringb .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:34%;aspect-ratio:1;border-radius:50%;background:rgba(10,10,10,.6);display:grid;place-items:center}
 .ringb .pl svg{width:46%;margin-left:8%;fill:#fff}
 .ringb span.t{font:600 .72rem/1 'Barlow Condensed',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+@media(max-width:899px){.rings{gap:12px}.ringb .rg{width:min(160px,calc((100vw - var(--rp) - 36px)/3.4));height:min(160px,calc((100vw - var(--rp) - 36px)/3.4))}}
+.swipe{display:none}
+@media(max-width:899px){.swipe{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:.2rem 0 0;font:600 .72rem/1 'Barlow Condensed',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);transition:opacity .4s}.swipe svg{width:18px;height:18px;fill:none;stroke:var(--gold-light);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.4s ease-in-out infinite}.swipe.gone{opacity:0}}
+@keyframes nudge{50%{transform:translateX(5px)}}
 @media(min-width:900px){.rings{justify-content:center;padding-left:var(--g);padding-right:var(--g)}}
-.tgrid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:clamp(20px,3vw,32px)}
-.tx{position:relative;aspect-ratio:1179/943;border-radius:18px;overflow:hidden;background:var(--mid);transition:transform .4s var(--ease),box-shadow .4s}
+.tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:clamp(20px,3vw,32px)}
+.tx{position:relative;aspect-ratio:1179/943;border-radius:12px;overflow:hidden;background:var(--mid);transition:transform .4s var(--ease),box-shadow .4s}
 .tx:hover{transform:translateY(-4px);box-shadow:0 16px 40px -12px rgba(39,115,236,.5)}
 .tx img{width:100%;height:100%;object-fit:contain;display:block}
 .tile{width:100%;height:100%;display:grid;grid-template-columns:1fr 1fr;position:relative;background:linear-gradient(135deg,#1c1c1c,#141414)}
@@ -238,7 +242,7 @@ body.in-form .dock{transform:translate(-50%,150%)}
 .tile b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--black);display:grid;place-items:center;font:400 1.05rem/1 'Bebas Neue',sans-serif;color:var(--gold-light);box-shadow:0 0 0 1.5px var(--gold-light)}
 .tgrid:not(.open) .x{display:none}
 .more{display:flex;justify-content:center;margin-top:1.6rem}
-@media(min-width:600px){.tgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:600px){.tgrid{gap:12px}.tx{border-radius:18px}}
 @media(min-width:1000px){.tgrid{grid-template-columns:repeat(4,1fr);gap:14px}}
 
 /* ---------- services: sticky stack ---------- */
@@ -327,7 +331,10 @@ body.in-form .dock{transform:translate(-50%,150%)}
 @media(min-width:900px){.c-grid{grid-template-columns:.8fr 1.2fr;align-items:start}.c-copy{position:sticky;top:110px}}
 
 footer{padding:50px 0 24px;border-top:1px solid var(--line);overflow:hidden}
-.mega{display:block;width:100%;height:auto;overflow:visible;margin-bottom:28px;will-change:transform}
+.mega{width:100%;margin-bottom:28px;will-change:transform}
+.mega svg{display:block;width:100%;height:auto;overflow:visible}
+.mg-m{display:none!important}
+@media(max-width:699px){.mg-d{display:none!important}.mg-m{display:block!important}footer{padding-top:28px}.mega{margin-bottom:18px}}
 .foot{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.9rem;color:var(--muted);font-size:.88rem}
 .foot a.cr{color:var(--blue-light)}
 .soc{width:44px;height:44px;border-radius:14px;border:1.5px solid rgba(245,245,240,.2);display:grid;place-items:center;transition:all .25s}
@@ -336,6 +343,11 @@ footer{padding:50px 0 24px;border-top:1px solid var(--line);overflow:hidden}
 .vo{position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .vo.open{opacity:1;visibility:visible}
 .vo video{width:100%;height:100%;max-width:min(100vw,calc(100vh*.5625));max-height:100vh;object-fit:contain;background:#000}
+.vo-n{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:rgba(245,245,240,.16);display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.vo-n svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.vo-p{left:max(12px,env(safe-area-inset-left))}.vo-nx{right:max(12px,env(safe-area-inset-right))}
+.vo-n[hidden]{display:none}
+@media(min-width:700px){.vo-p{left:calc(50% - min(50vw,calc(100vh*.28125)) - 72px)}.vo-nx{right:calc(50% - min(50vw,calc(100vh*.28125)) - 72px)}}
 .vo-x{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:rgba(245,245,240,.14);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -369,7 +381,7 @@ footer{padding:50px 0 24px;border-top:1px solid var(--line);overflow:hidden}
       <h1 class="h1"><span class="ln"><span>Stop<br class="mbr"> starting</span></span><span class="ln b"><span>Over.</span></span></h1>
       <p class="h-sub">Expert 1-2-1 coaching, nutrition, and transformation programmes designed around <em>you</em>.</p>
       <div class="h-cta">
-        <a class="btn" id="hero-cta" href="#heroForm">Start My Transformation <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn" id="hero-cta" href="#heroForm">Start My Transformation</a>
         <a class="lnk" href="#results">See real results</a>
       </div>
     </div>
@@ -435,6 +447,7 @@ footer{padding:50px 0 24px;border-top:1px solid var(--line);overflow:hidden}
 <button class="ringb c-blue" data-src="videos/MRF_Video_Testimonial3.mp4" data-poster="thumbs/MRF_Video_Testimonial3_poster.jpg" aria-label="Play video testimonial from Client story 3"><span class="rg"><img src="thumbs/MRF_Video_Testimonial3_poster.jpg" alt=""><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span></button>
 <button class="ringb c-gold" data-src="videos/MRF_Video_Testimonial4.mp4" data-poster="thumbs/MRF_Video_Testimonial4_poster.jpg" aria-label="Play video testimonial from Client story 4"><span class="rg"><img src="thumbs/MRF_Video_Testimonial4_poster.jpg" alt=""><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span></button>
 <button class="ringb c-blue" data-src="videos/MRF_Video_Testimonial5.mp4" data-poster="thumbs/MRF_Video_Testimonial5_poster.jpg" aria-label="Play video testimonial from Client story 5"><span class="rg"><img src="thumbs/MRF_Video_Testimonial5_poster.jpg" alt=""><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span></button></div>
+  <div class="swipe" id="swipe" aria-hidden="true"><span>Swipe for more</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
   <div class="wrap">
     <div class="tgrid" id="tgrid"><div class="tx"><img src="transformation1.jpg" alt="Client transformation 1" loading="lazy" data-n="1" onerror="fb(this)"></div>
 <div class="tx"><img src="transformation2.jpg" alt="Client transformation 2" loading="lazy" data-n="2" onerror="fb(this)"></div>
@@ -555,7 +568,7 @@ footer{padding:50px 0 24px;border-top:1px solid var(--line);overflow:hidden}
 
 <footer>
   <div class="wrap">
-    <svg class="mega" id="mega" viewBox="0 0 1240 150" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="mg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#4d8ff0"/><stop offset=".5" stop-color="#8fa6c8"/><stop offset="1" stop-color="#E2C26A"/></linearGradient></defs><text x="620" y="128" text-anchor="middle" textLength="1200" lengthAdjust="spacingAndGlyphs" fill="none" stroke="url(#mg)" stroke-width="2.4" stroke-linejoin="round" font-family="'Bebas Neue',sans-serif" font-size="150">MICHAEL ROARTY FITNESS</text></svg>
+    <div class="mega" id="mega"><svg class="mg-d" viewBox="0 0 1240 150" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="mg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#4d8ff0"/><stop offset=".5" stop-color="#8fa6c8"/><stop offset="1" stop-color="#E2C26A"/></linearGradient></defs><text x="620" y="128" text-anchor="middle" textLength="1200" lengthAdjust="spacingAndGlyphs" fill="none" stroke="url(#mg)" stroke-width="2.4" stroke-linejoin="round" font-family="'Bebas Neue',sans-serif" font-size="150">MICHAEL ROARTY FITNESS</text></svg><svg class="mg-m" viewBox="0 0 600 250" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="mg2" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#4d8ff0"/><stop offset=".5" stop-color="#8fa6c8"/><stop offset="1" stop-color="#E2C26A"/></linearGradient></defs><g fill="none" stroke="url(#mg2)" stroke-width="2.2" stroke-linejoin="round" font-family="'Bebas Neue',sans-serif" font-size="140" text-anchor="middle"><text x="300" y="118" textLength="580" lengthAdjust="spacingAndGlyphs">MICHAEL ROARTY</text><text x="300" y="236" textLength="580" lengthAdjust="spacingAndGlyphs">FITNESS</text></g></svg></div>
     <div class="foot">
       <span>&copy; 2026 Michael Roarty Fitness. All rights reserved.</span>
       <span>Created by <a class="cr" href="https://sitesbycharlie.ie" target="_blank" rel="noopener">SitesByCharlie</a></span>
@@ -564,7 +577,7 @@ footer{padding:50px 0 24px;border-top:1px solid var(--line);overflow:hidden}
   </div>
 </footer>
 
-<div class="vo" id="vo" role="dialog" aria-modal="true" aria-label="Client video"><button class="vo-x" aria-label="Close video">&times;</button><video id="voV" playsinline controls></video></div>
+<div class="vo" id="vo" role="dialog" aria-modal="true" aria-label="Client video"><button class="vo-x" aria-label="Close video">&times;</button><button class="vo-n vo-p" aria-label="Previous video"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="vo-n vo-nx" aria-label="Next video"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><video id="voV" playsinline controls></video></div>
 
 <script>
 (function () {
@@ -644,10 +657,17 @@ footer{padding:50px 0 24px;border-top:1px solid var(--line);overflow:hidden}
     if (next) next.addEventListener('click', function () { step(1); });
   });
 
+  (function () { var r = document.querySelector('.rings'), h = document.getElementById('swipe'); if (!r || !h) return;
+    r.addEventListener('scroll', function () { if (r.scrollLeft > 20) h.classList.add('gone'); }, { passive: true }); })();
   /* ---------- fullscreen video ---------- */
   var vo = document.getElementById('vo'), vv = document.getElementById('voV');
+  var vlist = Array.prototype.slice.call(document.querySelectorAll('.rings [data-src]')), vi = 0;
+  var vP = vo && vo.querySelector('.vo-p'), vN = vo && vo.querySelector('.vo-nx');
   function openVideo(btn) {
     if (!vo) return;
+    var k = vlist.indexOf(btn); if (k > -1) vi = k;
+    if (vP) vP.hidden = vi <= 0;
+    if (vN) vN.hidden = vi >= vlist.length - 1;
     vv.poster = btn.dataset.poster || '';
     vv.src = btn.dataset.src;
     vo.classList.add('open');
@@ -661,6 +681,15 @@ footer{padding:50px 0 24px;border-top:1px solid var(--line);overflow:hidden}
     document.body.style.overflow = '';
   }
   document.querySelectorAll('[data-src]').forEach(function (b) { b.addEventListener('click', function () { openVideo(b); }); });
+  function goVideo(d) { var n = vi + d; if (n < 0 || n >= vlist.length) return; openVideo(vlist[n]); }
+  if (vP) vP.addEventListener('click', function (e) { e.stopPropagation(); goVideo(-1); });
+  if (vN) vN.addEventListener('click', function (e) { e.stopPropagation(); goVideo(1); });
+  if (vo) {
+    var tx = null;
+    vo.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+    vo.addEventListener('touchend', function (e) { if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 70) goVideo(dx < 0 ? 1 : -1); }, { passive: true });
+    addEventListener('keydown', function (e) { if (!vo.classList.contains('open')) return; if (e.key === 'ArrowRight') goVideo(1); if (e.key === 'ArrowLeft') goVideo(-1); });
+  }
   if (vo) {
     vo.addEventListener('click', function (e) { if (e.target === vo || e.target.classList.contains('vo-x')) closeVideo(); });
     addEventListener('keydown', function (e) { if (e.key === 'Escape') closeVideo(); });
@@ -867,7 +896,7 @@ footer{padding:50px 0 24px;border-top:1px solid var(--line);overflow:hidden}
         var r = el.getBoundingClientRect(), off = (r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.px);
         el.style.transform = 'translate3d(0,' + off.toFixed(1) + 'px,0)';
       });
-      var mr = mega.parentNode.getBoundingClientRect(), mt = clamp((mr.top / vh - 0.5) / 0.4, 0, 1);
+      var mr = mega.parentNode.getBoundingClientRect(), mt = clamp((mr.top / vh - 0.64) / 0.34, 0, 1);
       mega.style.transform = 'translate3d(0,' + (mt * 90).toFixed(1) + 'px,0)'; mega.style.opacity = (1 - mt * 0.85).toFixed(3);
       var v = Math.abs(y - lastY); lastY = y;
       var target = 1 + Math.min(7, v * 0.35); rate += (target - rate) * 0.2;
