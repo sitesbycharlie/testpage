@@ -128,11 +128,11 @@ body.in-form .dock{transform:translate(-50%,150%)}
 .hero .qg .btn{width:100%!important}
 .cue{display:none}
 @media(max-width:899px){
-  .bg{inset:auto;right:0;top:56px;left:auto;width:auto;height:64svh;max-width:none;object-fit:fill;transform-origin:70% 20%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30%),linear-gradient(#000 64%,transparent);mask-image:linear-gradient(to right,transparent 0,#000 30%),linear-gradient(#000 64%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
-  .shade{background:linear-gradient(to right,rgba(10,10,10,.86) 0%,rgba(10,10,10,.5) 42%,transparent 70%),linear-gradient(to top,rgba(10,10,10,.96) 0%,rgba(10,10,10,.7) 24%,transparent 46%),linear-gradient(to bottom,rgba(10,10,10,.6),transparent 20%)}
+  .bg{inset:0;right:auto;top:0;left:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:80% 0;transform-origin:80% 26%;-webkit-mask-image:none;mask-image:none}
+  .shade{background:linear-gradient(to right,rgba(10,10,10,.82) 0%,rgba(10,10,10,.45) 46%,rgba(10,10,10,.05) 75%),linear-gradient(to top,rgba(10,10,10,.97) 0%,rgba(10,10,10,.78) 26%,transparent 52%),linear-gradient(to bottom,rgba(10,10,10,.65),transparent 18%)}
   .copy1{align-items:flex-start;text-align:left;justify-content:flex-end;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
   .mbr{display:inline}
-  .h1{font-size:clamp(3.6rem,16vw,8.4rem);line-height:.88;margin:0}
+  .h1{font-size:clamp(3.6rem,15vw,8.4rem);line-height:.88;margin:0}
   .h-sub{margin:1rem 0 0;max-width:min(50vw,22rem);font-size:1rem}
   .h-cta{align-items:stretch;max-width:none}
   .h-cta .lnk{align-self:center}
@@ -248,7 +248,7 @@ body.in-form .dock{transform:translate(-50%,150%)}
 /* ---------- services: sticky stack ---------- */
 .services{background:var(--dark)}
 .stack{display:grid;gap:14px;padding-bottom:40px}
-.card{text-align:center;position:sticky;top:calc(84px + var(--i)*12px);margin-bottom:3vh;min-height:240px;display:grid;gap:14px;align-content:space-between;padding:clamp(22px,4vw,40px);border-radius:28px;background:linear-gradient(150deg,rgba(var(--rgb),.18),#161616 62%);box-shadow:inset 0 0 0 1.5px rgba(var(--rgb),.5),0 -18px 40px -18px rgba(0,0,0,.9),0 0 50px -16px rgba(var(--rgb),.55);overflow:hidden;will-change:transform}
+.card{text-align:center;position:sticky;top:calc(84px + var(--i)*12px);margin-bottom:3vh;min-height:240px;display:grid;gap:14px;align-content:space-between;padding:clamp(22px,4vw,40px);border-radius:28px;background:linear-gradient(150deg,rgba(var(--rgb),.18),#161616 62%),#161616;box-shadow:inset 0 0 0 1.5px rgba(var(--rgb),.5),0 -18px 40px -18px rgba(0,0,0,.9),0 0 50px -16px rgba(var(--rgb),.55);overflow:hidden;will-change:transform}
 .card .top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .card .ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:rgba(var(--rgb),.14);box-shadow:inset 0 0 0 1.5px rgba(var(--rgb),.7),0 0 24px -4px rgba(var(--rgb),.8)}
 .card .ic svg{width:28px;height:28px;stroke:var(--ac);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -318,6 +318,8 @@ body.in-form .dock{transform:translate(-50%,150%)}
 .pane{display:none}
 .pane.on{display:block;animation:paneIn .5s var(--ease)}
 .pane .fg+.fg{margin-top:12px}
+.row .fg+.fg{margin-top:0}
+.row{align-items:start}
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:.7rem}
 @media(min-width:600px){.chips{grid-template-columns:repeat(4,1fr)}}
 .chip{position:relative;cursor:pointer}
@@ -334,7 +336,7 @@ footer{padding:50px 0 24px;border-top:1px solid var(--line);overflow:hidden}
 .mega{width:100%;margin-bottom:28px;will-change:transform}
 .mega svg{display:block;width:100%;height:auto;overflow:visible}
 .mg-m{display:none!important}
-@media(max-width:699px){.mg-d{display:none!important}.mg-m{display:block!important}footer{padding-top:28px}.mega{margin-bottom:18px}}
+@media(max-width:699px){.mg-d text{stroke-width:3.6}footer{padding:34px 0 22px}.mega{margin-bottom:22px}.foot{gap:.7rem}}
 .foot{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.9rem;color:var(--muted);font-size:.88rem}
 .foot a.cr{color:var(--blue-light)}
 .soc{width:44px;height:44px;border-radius:14px;border:1.5px solid rgba(245,245,240,.2);display:grid;place-items:center;transition:all .25s}
@@ -426,9 +428,9 @@ footer{padding:50px 0 24px;border-top:1px solid var(--line);overflow:hidden}
     <div class="tile-s t-story rv">
       
       <h2 class="split">I've been where <span class="gold">you are.</span></h2>
-      <p class="d">I'm Michael Roarty, a certified personal trainer and fitness instructor based in County Donegal. I lost 30kg myself, so I know exactly what it takes, because I've lived it.</p>
+      <p class="d">I'm Michael Roarty, a certified personal trainer and fitness instructor based in County Donegal. I lost over 30kg myself and built muscle along the way, so I know exactly what I'm talking about, because I've lived it.</p>
       <p class="d">Now I help others do the same with fully personalised online coaching, or in-person 1-1 and 2-1 sessions, covering fat loss, muscle building and strength.</p>
-      <p class="m">I'm Michael Roarty, a certified personal trainer based in County Donegal. I lost 30kg myself, so I know exactly what it takes, because I've lived it. Now I help others do the same with fully personalised online coaching, or in-person 1-1 and 2-1 sessions, covering fat loss, muscle building, and strength.</p>
+      <p class="m">I'm Michael Roarty, a certified personal trainer based in County Donegal. I lost over 30kg myself and built muscle along the way, so I know exactly what I'm talking about, because I've lived it. Now I help others do the same with fully personalised online coaching, or in-person 1-1 and 2-1 sessions, covering fat loss, muscle building, and strength.</p>
       <a class="btn" href="#contact">Work With Me <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     </div>
     <div class="tile-s t-on glow c-gold rv" style="--d:.14s"><h3>Train your way</h3><ul class="ways"><li><b>Online coaching</b><span>Fully personalised, wherever you are</span></li><li><b>In-person 1-1</b><span>Face to face sessions with me</span></li><li><b>Bring a friend</b><span>2-1 sessions, train together</span></li></ul></div>
@@ -896,7 +898,7 @@ footer{padding:50px 0 24px;border-top:1px solid var(--line);overflow:hidden}
         var r = el.getBoundingClientRect(), off = (r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.px);
         el.style.transform = 'translate3d(0,' + off.toFixed(1) + 'px,0)';
       });
-      var mr = mega.parentNode.getBoundingClientRect(), mt = clamp((mr.top / vh - 0.64) / 0.34, 0, 1);
+      var mr = mega.parentNode.getBoundingClientRect(), mt = clamp((mr.top / vh - 0.82) / 0.18, 0, 1);
       mega.style.transform = 'translate3d(0,' + (mt * 90).toFixed(1) + 'px,0)'; mega.style.opacity = (1 - mt * 0.85).toFixed(3);
       var v = Math.abs(y - lastY); lastY = y;
       var target = 1 + Math.min(7, v * 0.35); rate += (target - rate) * 0.2;
