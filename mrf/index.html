@@ -247,7 +247,9 @@ body.in-form .dock{transform:translate(-50%,150%)}
 
 /* ---------- services: sticky stack ---------- */
 .services{background:var(--dark)}
-.stack{display:grid;gap:14px;padding-bottom:40px}
+.stack{display:grid;gap:14px;padding-bottom:0}
+.card:last-child{margin-bottom:0}
+@media(max-width:899px){.services{padding-bottom:calc(var(--sec)*.45)}}
 .card{text-align:center;position:sticky;top:calc(84px + var(--i)*12px);margin-bottom:3vh;min-height:240px;display:grid;gap:14px;align-content:space-between;padding:clamp(22px,4vw,40px);border-radius:28px;background:linear-gradient(150deg,rgba(var(--rgb),.18),#161616 62%),#161616;box-shadow:inset 0 0 0 1.5px rgba(var(--rgb),.5),0 -18px 40px -18px rgba(0,0,0,.9),0 0 50px -16px rgba(var(--rgb),.55);overflow:hidden;will-change:transform}
 .card .top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .card .ic{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:rgba(var(--rgb),.14);box-shadow:inset 0 0 0 1.5px rgba(var(--rgb),.7),0 0 24px -4px rgba(var(--rgb),.8)}
@@ -431,7 +433,7 @@ footer{padding:50px 0 24px;border-top:1px solid var(--line);overflow:hidden}
       <p class="d">I'm Michael Roarty, a certified personal trainer and fitness instructor based in County Donegal. I lost over 30kg myself and built muscle along the way, so I know exactly what I'm talking about, because I've lived it.</p>
       <p class="d">Now I help others do the same with fully personalised online coaching, or in-person 1-1 and 2-1 sessions, covering fat loss, muscle building and strength.</p>
       <p class="m">I'm Michael Roarty, a certified personal trainer based in County Donegal. I lost over 30kg myself and built muscle along the way, so I know exactly what I'm talking about, because I've lived it. Now I help others do the same with fully personalised online coaching, or in-person 1-1 and 2-1 sessions, covering fat loss, muscle building, and strength.</p>
-      <a class="btn" href="#contact">Work With Me <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="btn" href="#contact">Work With Me</a>
     </div>
     <div class="tile-s t-on glow c-gold rv" style="--d:.14s"><h3>Train your way</h3><ul class="ways"><li><b>Online coaching</b><span>Fully personalised, wherever you are</span></li><li><b>In-person 1-1</b><span>Face to face sessions with me</span></li><li><b>Bring a friend</b><span>2-1 sessions, train together</span></li></ul></div>
     <div class="tile-s t-q rv" style="--d:.2s"><div class="quals"><span>Certified Personal Trainer</span><span>Certified Fitness Instructor</span><span>Online Coaching</span><span>Fat Loss Specialist</span><span>Strength &amp; Muscle</span><span>In-Person &amp; 2-1 Sessions</span></div></div>
@@ -441,7 +443,7 @@ footer{padding:50px 0 24px;border-top:1px solid var(--line);overflow:hidden}
 <section class="sec" id="results" style="padding-bottom:0">
   <div class="wrap sec-head">
     
-    <h2 class="split">Before. <span class="blue">After.</span></h2>
+    <h2 class="split"><span class="blue">Transformations.</span></h2>
     <p class="rv">Real people. Real results. Tap a story to hear it from them, then scroll through a selection of the transformations I&rsquo;ve coached.</p>
   </div>
   <div class="rings rv"><button class="ringb c-blue" data-src="videos/MRF_Video_Testimonial.mp4" data-poster="thumbs/MRF_Video_Testimonial_poster.jpg" aria-label="Play video testimonial from Client story 1"><span class="rg"><img src="thumbs/MRF_Video_Testimonial_poster.jpg" alt=""><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span></button>
@@ -890,7 +892,7 @@ footer{padding:50px 0 24px;border-top:1px solid var(--line);overflow:hidden}
       cards.forEach(function (c, i) {
         var n = cards[i + 1]; if (!n) return;
         var d = clamp(1 - (n.getBoundingClientRect().top - (84 + (i + 1) * 12)) / (vh * 0.55), 0, 1);
-        c.style.transform = stackOn ? 'scale(' + (1 - d * 0.06).toFixed(4) + ')' : '';
+        c.style.transform = '';
         c.style.filter = stackOn ? 'brightness(' + (1 - d * 0.45).toFixed(3) + ')' : '';
         c.style.transformOrigin = '50% 0';
       });
